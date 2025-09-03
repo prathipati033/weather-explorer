@@ -1,0 +1,14 @@
+# Browser screenshots and temporary files
+.browser_screenshots/
+server.log
+
+# IDE files
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
