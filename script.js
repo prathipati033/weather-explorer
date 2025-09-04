@@ -352,19 +352,30 @@ class WeatherExplorer {
         .openOn(this.map);
     }
     
+    formatCoordinates(lat, lng) {
+        // Format latitude with N/S indicator
+        const latAbs = Math.abs(lat).toFixed(4);
+        const latDir = lat >= 0 ? 'N' : 'S';
+        
+        // Format longitude with E/W indicator
+        const lngAbs = Math.abs(lng).toFixed(4);
+        const lngDir = lng >= 0 ? 'E' : 'W';
+        
+        return `${latAbs}°${latDir}, ${lngAbs}°${lngDir}`;
+    }
+    
     createPopupContent(data) {
         const { cityName, temperature, precipitation, altitude, airQuality, coordinates } = data;
         
-        // Format coordinates to 4 decimal places
-        const formattedLat = coordinates.lat.toFixed(4);
-        const formattedLng = coordinates.lng.toFixed(4);
+        // Format coordinates with proper N/S and E/W indicators
+        const formattedCoords = this.formatCoordinates(coordinates.lat, coordinates.lng);
         
         return `
             <div class="weather-popup">
                 <h3>${cityName}</h3>
                 <div class="coordinates">
                     <span class="coord-label">Coordinates:</span>
-                    <span class="coord-value">${formattedLat}°, ${formattedLng}°</span>
+                    <span class="coord-value">${formattedCoords}</span>
                 </div>
                 <div class="weather-data">
                     <div class="weather-item">
